@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents That Write Agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference index for researchers and students
+   IDEA a library catalogue card drawer: every system filed under its paradigm, one click to the paper
+   PICTURE a full-width stacked bar of systems per paradigm that doubles as the filter
+   COLOUR white ground, ink #101418, warm yellow slab behind the key count, slate for links
+   TYPE Manrope 800 display + Manrope text
+   LAYOUT title and count on one row, paradigm bar full width beneath, search, then the table; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#55606b,#a3adb7);--rule:light-dark(#e3e6ea,#26303a);--panel:light-dark(#f5f6f8,#171e26);--yel:#ffd84a;--link:light-dark(#1f5f8b,#8cc4ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.lede{margin:0;color:var(--mute);max-width:62ch}
+.count{background:var(--yel);color:#101418;padding:14px 22px;text-align:right}
+.count b{display:block;font-size:clamp(44px,6vw,72px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.count span{font-size:14px;font-weight:600}
+.bar{display:flex;height:64px;margin-top:28px;gap:3px}
+.seg{border:0;padding:0 10px;font:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer;color:#fff;display:flex;flex-direction:column;justify-content:center;overflow:hidden;white-space:nowrap;transition:opacity .2s}
+.seg small{font-weight:500;font-size:13px;opacity:.9}
+.seg:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.bar.f .seg:not(.on){opacity:.3}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mute)}
+.keys i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+input{font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:min(100%,420px)}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.shown{font-size:14px;color:var(--mute);margin-left:auto}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;font-weight:700;text-align:left;color:var(--mute);border-bottom:2px solid var(--ink);padding:10px 12px}
+td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{width:24%}
+td:last-child{width:22%}
+.name{font-weight:700}
+.venue{display:block;font-size:13px;color:var(--mute)}
+tr.g td{background:var(--panel);font-weight:800;font-size:15px;padding:10px 12px;border-bottom:0}
+tr.g i{display:inline-block;width:12px;height:12px;margin-right:8px}
+a{color:var(--link);font-weight:600;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.kind{font-size:13px;color:var(--mute);margin-left:6px}
+.empty{padding:28px 12px;color:var(--mute)}
+.foot{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.foot p{margin:0 0 6px}
+@media(max-width:720px){.top{grid-template-columns:1fr}.count{text-align:left;justify-self:start}.seg small{display:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-size:13px;color:var(--mute)}.stack tr.g td{padding:8px 10px}.stack tr.g td::before{display:none}.bar{height:52px}.seg{padding:0 6px;font-size:13px}.shown{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.seg{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Agents that write agents: the research index</h1>
+        <p class="lede">Every meta-agent, automated agent-design and self-improving agent system from the November 2026 survey, with the technique it uses and a link to its paper. Click a bar segment to filter by paradigm.</p>
+      </div>
+      <div class="count"><b id="total">0</b><span>systems and papers</span></div>
+    </div>
+    <div class="bar" id="bar" role="group" aria-label="Filter by paradigm"></div>
+    <div class="keys" id="keys"></div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search name, technique or arXiv ID" aria-label="Search">
+      <button class="chip" id="reset" type="button">Show all</button>
+      <span class="shown" id="shown"></span>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Agent / method</th><th>Technique used</th><th>Research paper</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>Many 2026 entries are arXiv preprints that have not been peer reviewed. HyperFlow and OpenEvolve have no paper, so they link to their code repositories.</p>
+    <p>Compiled from the survey "Agents That Write Agents" (November 2026).</p>
+  </div>
+</footer>
+
+<script>
+{
+const P = [
+ {id:"p1", name:"Self-improving agents", c:"#1f5f8b"},
+ {id:"p2", name:"MAS design search", c:"#2e8b6e"},
+ {id:"p3", name:"Trained / query-level designers", c:"#7a4fa3"},
+ {id:"p4", name:"Prompt and workflow optimizers", c:"#c2571a"},
+ {id:"p5", name:"Evolutionary program search", c:"#a3364f"},
+ {id:"p6", name:"Practical agent builders", c:"#5b6670"},
+ {id:"p7", name:"Surveys, safety and verification", c:"#8a7a1e"}
+];
+const ax = id => "https://arxiv.org/abs/" + id;
+const D = [
+ ["p1","Gödel Agent","ACL 2025","Runtime self-modification by monkey patching; a recursive loop lets it rewrite its own learning logic",ax("2410.04444"),"arXiv 2410.04444"],
+ ["p1","SICA (Self-Improving Coding Agent)","ICLR 2025 workshop","Best agent in an archive edits its own codebase; utility mixes score, cost and time",ax("2504.15228"),"arXiv 2504.15228"],
+ ["p1","Darwin Gödel Machine (DGM)","ICLR 2026","Open-ended evolution: an archive of self-modified coding agents with staged evaluation",ax("2505.22954"),"arXiv 2505.22954"],
+ ["p1","Huxley-Gödel Machine (HGM)","ICLR 2026","Tree search guided by Clade-Metaproductivity, with Thompson sampling over clades",ax("2510.21614"),"arXiv 2510.21614"],
+ ["p1","DGM-Hyperagents","Meta FAIR, 2026","Metacognitive self-modification: task agent and meta agent in one editable program, evolved in an archive",ax("2603.19461"),"arXiv 2603.19461"],
+ ["p1","Hierarchical Self-Improvement (HSI)","2026 preprint","Nested rewriting of harness, evolver and meta-evolver under a frozen outer anchor",ax("2608.08466"),"arXiv 2608.08466"],
+ ["p1","HyperFlow","Community, 2026","LangGraph TaskAgent and MetaAgent; select, mutate and evaluate loop in Docker","https://github.com/lablnet/HyperFlow","GitHub (code)"],
+ ["p1","Live-SWE-agent","2025 preprint","Coding agent that synthesizes and adds its own tools at runtime",ax("2511.13646"),"arXiv 2511.13646"],
+ ["p1","Group-Evolving Agents (GEA)","2026 preprint","A group of agents evolves together by sharing experience",ax("2602.04837"),"arXiv 2602.04837"],
+ ["p1","Agentic Context Engineering (ACE)","ICLR 2026","Evolves the agent's context (playbooks) rather than its code",ax("2510.04618"),"arXiv 2510.04618"],
+ ["p1","Meta-Harness","2026 preprint","Harness evolution: rewriting the agent's tools, memory and control loop (technique details not verified)",ax("2603.28052"),"arXiv 2603.28052"],
+ ["p1","Self-Harness","2026 preprint","Harness evolution by the agent itself (technique details not verified)",ax("2606.09498"),"arXiv 2606.09498"],
+ ["p1","HarnessBank","2026 preprint","Harness evolution with gated verification before changes are accepted",ax("2607.13683"),"arXiv 2607.13683"],
+ ["p1","DarwinX","2026 preprint","Harness evolution (technique details not verified)",ax("2608.07545"),"arXiv 2608.07545"],
+ ["p1","HarnessNet","2026 preprint","Harness evolution (technique details not verified)",ax("2610.15221"),"arXiv 2610.15221"],
+ ["p1","Recursive Self-Improvement on a Budget","2026 preprint","Scores candidate code edits before running them to save evaluation cost",ax("2610.29121"),"arXiv 2610.29121"],
+ ["p2","ADAS / Meta Agent Search","ICLR 2025","Fixed LLM meta-agent writes new agents as Python forward() functions, conditioned on a growing archive",ax("2408.08435"),"arXiv 2408.08435"],
+ ["p2","AFlow","ICLR 2025 oral","Monte Carlo Tree Search over code workflows of reusable operators",ax("2410.10762"),"arXiv 2410.10762"],
+ ["p2","GPTSwarm","ICML 2024","Agents as computational graphs; REINFORCE on edges plus node prompt optimization",ax("2402.16823"),"arXiv 2402.16823"],
+ ["p2","AgentSquare","ICLR 2025","Modular search over Planning, Reasoning, Tool use and Memory, with a performance predictor",ax("2410.06153"),"arXiv 2410.06153"],
+ ["p2","MaAS (Agentic Supernet)","ICML 2025","Cost-penalized distribution over architectures; a design is sampled per query",ax("2502.04180"),"arXiv 2502.04180"],
+ ["p2","EvoAgent","NAACL 2025","Evolutionary mutation, crossover and selection turn one agent into a multi-agent team",ax("2406.14228"),"arXiv 2406.14228"],
+ ["p2","EvoMAS","2026 preprint","Evolutionary operators applied to multi-agent systems (technique details not verified)",ax("2602.06511"),"arXiv 2602.06511"],
+ ["p2","MetaAgent (FSM)","ICML 2025","Designer LLM builds a finite-state machine of agents with verifiers and traceback; states merged without training data",ax("2507.22606"),"arXiv 2507.22606"],
+ ["p3","MAS-GPT","ICML 2025","Supervised fine-tuning of a 32B LLM to emit a full MAS as code in one inference",ax("2503.03686"),"arXiv 2503.03686"],
+ ["p3","FlowReasoner","2025 preprint","Distillation from DeepSeek-R1, then GRPO with execution feedback",ax("2504.15257"),"arXiv 2504.15257"],
+ ["p3","ScoreFlow","2025 preprint","Score-DPO: preference optimization of a workflow generator using evaluation scores",ax("2502.04306"),"arXiv 2502.04306"],
+ ["p3","MAS-Zero","SEA @ NeurIPS 2025","Inference-time meta-design per problem with solvability and completeness feedback and self-verification",ax("2505.14996"),"arXiv 2505.14996"],
+ ["p3","MetaAgent-X","2026 preprint","End-to-end GRPO co-training of designer and executor with hierarchical rollouts",ax("2605.14212"),"arXiv 2605.14212"],
+ ["p3","Meta-Agent (verified MAS)","2026 preprint","DAG of agent specs with I/O contracts; construction- and execution-time verification",ax("2605.25233"),"arXiv 2605.25233"],
+ ["p4","DSPy","Stanford, 2023","Declarative LM programs compiled by optimizers over instructions and demos",ax("2310.03714"),"arXiv 2310.03714"],
+ ["p4","MIPRO / MIPROv2","EMNLP 2024","Bayesian search over instructions and few-shot demonstrations",ax("2406.11695"),"arXiv 2406.11695"],
+ ["p4","GEPA","ICLR 2026 oral","Reflective genetic-Pareto evolution of prompts from execution traces",ax("2507.19457"),"arXiv 2507.19457"],
+ ["p4","TextGrad","Nature 2025","Textual gradients: LLM critiques back-propagated through a computation graph",ax("2406.07496"),"arXiv 2406.07496"],
+ ["p4","OPRO","Google DeepMind, 2023","LLM as optimizer over a history of prompt and score pairs",ax("2309.03409"),"arXiv 2309.03409"],
+ ["p4","PromptBreeder","Google DeepMind, 2023","Self-referential evolution of task prompts and the mutation prompts that change them",ax("2309.16797"),"arXiv 2309.16797"],
+ ["p4","Agent Symbolic Learning","AIWaves, 2024","Language-based loss, back-propagation and gradient descent over prompts, tools and pipelines",ax("2406.18532"),"arXiv 2406.18532"],
+ ["p4","EvoAgentX","EMNLP 2025 Demo","Platform that generates workflows from a goal and evolves them with TextGrad, AFlow and MIPRO",ax("2507.03616"),"arXiv 2507.03616"],
+ ["p5","AlphaEvolve","Google DeepMind, 2025","LLM ensemble proposes code diffs; automated evaluators and an evolutionary database select them",ax("2506.13131"),"arXiv 2506.13131"],
+ ["p5","OpenEvolve","Community, 2025","Open-source re-implementation of the AlphaEvolve loop","https://github.com/codelion/openevolve","GitHub (code)"],
+ ["p5","ShinkaEvolve","Sakana AI, 2025","Island evolution with adaptive parent sampling, novelty rejection and a bandit LLM ensemble",ax("2509.19349"),"arXiv 2509.19349"],
+ ["p6","MetaGPT","ICLR 2024","Human standard operating procedures encoded as role-based multi-agent software teams",ax("2308.00352"),"arXiv 2308.00352"],
+ ["p6","AutoGen","Microsoft, 2023","Conversational multi-agent programming with agent-builder utilities",ax("2308.08155"),"arXiv 2308.08155"],
+ ["p6","AutoAgents","IJCAI 2024","Planner and observers draft an expert agent team and plan per task",ax("2309.17288"),"arXiv 2309.17288"],
+ ["p7","A Comprehensive Survey of Self-Evolving AI Agents","2025 survey","Framework of inputs, agent system, environment and optimizers; \"Three Laws\" of self-evolving agents",ax("2508.07407"),"arXiv 2508.07407"],
+ ["p7","Your Agent May Misevolve","ICLR 2026","Measures safety decay across model, memory, tool and workflow self-evolution",ax("2509.26354"),"arXiv 2509.26354"],
+ ["p7","Reflections on Trusting Trust, Revisited","2026 preprint","Benchmark poisoning that persists through self-improvement in Hyperagents, DGM and SICA",ax("2609.17817"),"arXiv 2609.17817"],
+ ["p7","VeriMAP","2025 preprint","Verification functions embedded in multi-agent planning graphs",ax("2510.17109"),"arXiv 2510.17109"],
+ ["p7","AgentGit","2025 preprint","Version control, branching and rollback for agent workflows",ax("2511.00628"),"arXiv 2511.00628"]
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+let filt = null;
+const cnt = id => D.filter(d => d[0] === id).length;
+$("total").textContent = D.length;
+$("bar").innerHTML = P.map(p => `<button class="seg" type="button" data-p="${p.id}" style="flex:${cnt(p.id)};background:${p.c}" title="${esc(p.name)}: ${cnt(p.id)}">${cnt(p.id)}<small>${esc(p.name)}</small></button>`).join("");
+$("keys").innerHTML = P.map(p => `<span><i style="background:${p.c}"></i>${esc(p.name)} (${cnt(p.id)})</span>`).join("");
+const render = () => {
+  const q = $("q").value.trim().toLowerCase();
+  let html = "", n = 0;
+  for (const p of P) {
+    if (filt && filt !== p.id) continue;
+    const rs = D.filter(d => d[0] === p.id && (!q || d.slice(1).join(" ").toLowerCase().includes(q)));
+    if (!rs.length) continue;
+    n += rs.length;
+    html += `<tr class="g"><td colspan="3"><i style="background:${p.c}"></i>${esc(p.name)}</td></tr>`;
+    html += rs.map(d => `<tr><td data-l="Agent"><span class="name">${esc(d[1])}</span><span class="venue">${esc(d[2])}</span></td><td data-l="Technique">${esc(d[3])}</td><td data-l="Paper"><a href="${esc(d[4])}" target="_blank" rel="noopener">${esc(d[5])}</a></td></tr>`).join("");
+  }
+  $("rows").innerHTML = html || `<tr><td colspan="3" class="empty">No system matches that search.</td></tr>`;
+  $("shown").textContent = `Showing ${n} of ${D.length}`;
+  $("bar").classList.toggle("f", !!filt);
+  for (const b of document.querySelectorAll(".seg")) { b.classList.toggle("on", b.dataset.p === filt); b.setAttribute("aria-pressed", b.dataset.p === filt); }
+};
+$("bar").addEventListener("click", e => { const b = e.target.closest(".seg"); if (!b) return; filt = filt === b.dataset.p ? null : b.dataset.p; render(); });
+$("q").addEventListener("input", render);
+$("reset").addEventListener("click", () => { filt = null; $("q").value = ""; render(); });
+render();
+}
+</script>
+</body>
+</html>
